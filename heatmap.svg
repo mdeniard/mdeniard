@@ -1,6 +1,6 @@
-<svg viewBox="0 0 841 157" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Heatmap des contributions">
+<svg viewBox="0 0 841 175" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Heatmap des contributions">
 <title>Heatmap des contributions — mdeniard</title>
-<rect width="841" height="157" fill="#0A0A0C"/>
+<rect width="841" height="175" fill="#0A0A0C"/>
 <text x="36" y="18" font-family="Helvetica, Arial, sans-serif" font-size="12" letter-spacing="3" fill="#C9A227">ACTIVITÉ</text>
 <text x="743" y="18" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#8A8F98">moins</text>
 <rect x="777" y="10" width="8" height="8" rx="2" fill="#15151A"/>
@@ -767,4 +767,5 @@
 <rect x="816" y="115" width="11" height="11" rx="2.5" fill="#FFD700" opacity="0"><animate attributeName="opacity" values="0;0.10;0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" dur="6s" begin="-0.135s" repeatCount="indefinite"/></rect>
 <rect x="816" y="130" width="11" height="11" rx="2.5" fill="#15151A"/>
 <rect x="816" y="130" width="11" height="11" rx="2.5" fill="#FFD700" opacity="0"><animate attributeName="opacity" values="0;0.10;0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" dur="6s" begin="-0.110s" repeatCount="indefinite"/></rect>
+<text x="827" y="167" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#8A8F98">3 contributions · public (sans token) · 28/12/2026</text>
 </svg>

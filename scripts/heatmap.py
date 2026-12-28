@@ -94,18 +94,26 @@ def fetch_public():
             break
     return dict(counts)
 
+def token_kind():
+    """Déduit le type de token (affichage + diagnostic)."""
+    if TOKEN.startswith(("ghp_", "github_pat_")):
+        return "PAT @mdeniard (public + privé)"
+    if TOKEN.startswith(("ghs_", "eyJ")):
+        return "token GitHub Actions (public)"
+    return "token"
+
 def fetch_counts():
-    """Renvoie un dict {date: count} (éventuellement vide), ou None si échec."""
+    """Renvoie ({date: count}, source). Lève une exception en cas d'échec
+    (le run Actions sera alors marqué en échec — signal clair)."""
     if not TOKEN:
-        try:
-            return fetch_public()          # best effort local (≈90 j publics)
-        except Exception:
-            return {}
+        return fetch_public(), "public (sans token)"
     try:
-        return fetch_graphql()
+        return fetch_graphql(), token_kind()
     except Exception as ex:
-        print("GraphQL fetch failed:", ex, file=sys.stderr)
-        return None                        # échec signalé (on garde l'existant)
+        print(f"ERREUR: fetch GraphQL échoué : {ex}\n"
+              f"  type de token détecté : {token_kind()!r}, longueur={len(TOKEN)}",
+              file=sys.stderr)
+        raise
 
 # ---------------- grille (colonnes = semaines, lignes = Lun..Dim) ----------------
 def grid_start():
@@ -130,10 +138,10 @@ MONTHS = ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin",
 PITCH, CELL = 15, 11
 LEFT, TOP = 36, 40
 
-def render(grid):
+def render(grid, total=None, source=None):
     N = len(grid)
     W = LEFT + N * PITCH - (PITCH - CELL) + 14
-    H = TOP + 7 * PITCH - (PITCH - CELL) + 16
+    H = TOP + 7 * PITCH - (PITCH - CELL) + 34
     s = []
     s.append(f'<svg viewBox="0 0 {W} {H}" width="100%" xmlns="http://www.w3.org/2000/svg" '
              f'role="img" aria-label="Heatmap des contributions">')
@@ -187,24 +195,31 @@ def render(grid):
                      f'keySplines="0.4 0 0.6 1;0.4 0 0.6 1" dur="{T:g}s" '
                      f'begin="{begin:.3f}s" repeatCount="indefinite"/></rect>')
 
+    # légende diagnostique : total, source des données, date
+    if total is not None or source:
+        cap = f"{total if total is not None else '?'} contributions · " \
+              f"{source or '?'} · {TODAY:%d/%m/%Y}"
+        s.append(f'<text x="{W - 14}" y="{H - 8}" text-anchor="end" '
+                 f'font-family="Helvetica, Arial, sans-serif" font-size="9" '
+                 f'fill="{MUTED}">{cap}</text>')
+
     s.append('</svg>')
     return "\n".join(s)
 
 def main():
-    counts = fetch_counts()
-    if counts is None:
-        # Échec de la récupération : on ne remplace pas un heatmap existant
-        # par un placeholder vide.
-        if os.path.exists(OUT):
-            print("fetch échoué — on conserve le heatmap existant", file=sys.stderr)
-            return
-        counts = {}                     # aucun fichier existant -> placeholder
+    try:
+        counts, source = fetch_counts()
+    except Exception:
+        # Échec fatal (token invalide, réseau…) : le run Actions passe en rouge
+        # au lieu de publier une heatmap trompeuse.
+        sys.exit(1)
     grid = build_grid(counts)
-    svg = render(grid)
+    total = sum(sum(col) for col in grid)
+    svg = render(grid, total=total, source=source)
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(svg)
-    total = sum(sum(col) for col in grid)
-    print(f"heatmap.svg : {len(grid)} colonnes, {total} contributions, {len(svg) / 1024:.0f} Ko")
+    print(f"heatmap.svg : {len(grid)} colonnes, {total} contributions, "
+          f"source={source}, {len(svg) / 1024:.0f} Ko")
 
 if __name__ == "__main__":
     main()
