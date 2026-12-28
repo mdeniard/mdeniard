@@ -56,7 +56,7 @@ def fetch_graphql():
     # publiques de l'utilisateur visé (ici PROFILE_USER).
     q = ("query($login: String!, $from: DateTime!)"
          "{user(login:$login){contributionsCollection(from:$from)"
-         "{contributionCalendar{weeks{contributionDays{date contributionCount}}}}}")
+                  "{contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}")
     req = urllib.request.Request(
         "https://api.github.com/graphql",
         data=json.dumps({"query": q, "variables": {"login": PROFILE_USER, "from": frm}}).encode(),
