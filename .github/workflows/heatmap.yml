@@ -32,7 +32,7 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      # --- TEMPORAIRE : diagnostic du schéma GraphQL (à retirer après le fix)
+      # --- TEMPORAIRE : diagnostic du schéma GraphQL v2 (adaptatif)
       - name: Diag GraphQL (temporaire)
         run: python3 scripts/diag.py
         env:
