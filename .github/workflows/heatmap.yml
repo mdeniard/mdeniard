@@ -1,7 +1,8 @@
 name: Heatmap
 
 # Régénère heatmap.svg (heatmap de contributions animée « onde de chaleur »)
-# à partir des vraies données publiques de @mdeniard, puis le commit.
+# à partir des vraies contributions de @mdeniard (publiques + privées si le
+# secret HEATMAP_TOKEN = PAT de l'utilisateur est défini), puis le commit.
 #
 # Déclencheurs :
 #   - toutes les nuits (schedule)
@@ -39,6 +40,10 @@ jobs:
       - name: Generate animated heatmap
         run: python3 scripts/heatmap.py
         env:
+          # HEATMAP_TOKEN = PAT de @mdeniard (secret du repo) : voit aussi les
+          # contributions privées. Sans lui, on retombe sur GITHUB_TOKEN
+          # (contributions des repos accessibles au bot seulement).
+          HEATMAP_TOKEN: ${{ secrets.HEATMAP_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROFILE_USER: "mdeniard"
           OUT: "heatmap.svg"

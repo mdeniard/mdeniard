@@ -5,16 +5,21 @@ Effet : « onde de chaleur » — une pulsation lumineuse (or) parcourt la grill
 de gauche à droite (avec un léger effet de diagonale), plus vive sur les jours
 où il y a des commits. Direction artistique John Wick.
 
-- Avec GITHUB_TOKEN  : récupère l'année de contributions via GraphQL (complète).
+- Avec HEATMAP_TOKEN (PAT de l'utilisateur) : récupère l'année de contributions
+  via GraphQL — inclut les contributions PUBLIQUES ET PRIVÉES.
+- Avec GITHUB_TOKEN (workflow) : idem, mais limité aux repos accessibles au bot.
 - Sans token / erreur : grille vide propre (placeholder), remplie par le workflow.
 
 Usage :  python3 scripts/heatmap.py
-Env     :  PROFILE_USER, GITHUB_TOKEN (optionnel), OUT (défaut heatmap.svg)
+Env     :  PROFILE_USER, HEATMAP_TOKEN (PAT, optionnel), GITHUB_TOKEN (optionnel),
+           OUT (défaut heatmap.svg)
 """
 import os, sys, json, datetime, urllib.request
 
 PROFILE_USER = os.environ.get("PROFILE_USER", "mdeniard")
-TOKEN    = os.environ.get("GITHUB_TOKEN", "")
+# Un PAT de l'utilisateur (HEATMAP_TOKEN) voit aussi les contributions privées ;
+# le GITHUB_TOKEN du workflow ne voit que les repos accessibles au bot.
+TOKEN    = os.environ.get("HEATMAP_TOKEN", "") or os.environ.get("GITHUB_TOKEN", "")
 OUT      = os.environ.get("OUT", "heatmap.svg")
 TODAY    = datetime.date.today()
 T        = 6.0            # période de l'onde, en secondes
