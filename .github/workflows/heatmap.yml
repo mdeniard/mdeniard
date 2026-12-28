@@ -38,6 +38,7 @@ jobs:
           python-version: "3.12"
 
       - name: Generate animated heatmap
+        id: gen
         run: python3 scripts/heatmap.py
         env:
           # HEATMAP_TOKEN = PAT de @mdeniard (secret du repo) : voit aussi les
@@ -49,6 +50,9 @@ jobs:
           OUT: "heatmap.svg"
 
       - name: Commit heatmap
+        # always() : même si la génération a échoué, on commit le SVG
+        # (il porte alors le message d'erreur en légende => diagnostic lisible).
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -59,3 +63,7 @@ jobs:
           else
             echo "heatmap.svg inchangé — rien à commit"
           fi
+
+      - name: Signaler l'échec de génération
+        if: steps.gen.outcome == 'failure'
+        run: exit 1

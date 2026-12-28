@@ -64,6 +64,10 @@ def fetch_graphql():
     )
     with urllib.request.urlopen(req, timeout=30) as r:
         data = json.load(r)
+    if "data" not in data:
+        # L'API a répondu mais rejette la requête : on garde le message exact.
+        raise RuntimeError("GraphQL: " + json.dumps(
+            data.get("errors", data), ensure_ascii=False)[:400])
     weeks = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
     counts = {}
     for w in weeks:
@@ -209,9 +213,17 @@ def render(grid, total=None, source=None):
 def main():
     try:
         counts, source = fetch_counts()
-    except Exception:
-        # Échec fatal (token invalide, réseau…) : le run Actions passe en rouge
-        # au lieu de publier une heatmap trompeuse.
+    except Exception as ex:
+        # Échec : générer un SVG portant le message d'erreur en légende
+        # (le workflow le commit, donc on peut le lire sur le raw) et
+        # marquer le run en échec.
+        msg = str(ex)
+        if len(msg) > 140:
+            msg = msg[:137] + "…"
+        svg = render(build_grid({}), total=0, source="ERREUR : " + msg)
+        with open(OUT, "w", encoding="utf-8") as f:
+            f.write(svg)
+        print("fetch échoué :", ex, file=sys.stderr)
         sys.exit(1)
     grid = build_grid(counts)
     total = sum(sum(col) for col in grid)
