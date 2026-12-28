@@ -1,0 +1,16 @@
+DIAG — token présent: True, prefixe: 'ghp_'
+
+===== ContributionDay fields =====
+  {"data": {"__type": null}}
+
+===== ContributionConnection fields =====
+  {"data": {"__type": null}}
+
+===== TEST 1: days{date contributionCount} (l'ancienne requete) =====
+  ECHEC: {"errors": [{"message": "Expected one of SCHEMA, SCALAR, TYPE, ENUM, INPUT, UNION, INTERFACE, actual: RCURLY (\"}\") at [1, 157]", "locations": [{"line": 1, "column": 157}]}]}
+
+===== TEST 2: days{date contributions{totalCount}} =====
+  ECHEC: {"errors": [{"path": ["query", "user", "contributionsCollection", "contributionCalendar", "weeks", "days"], "extensions": {"code": "undefinedField", "typeName": "ContributionCalendarWeek", "fieldName": "days"}, "locations": [{"line": 1, "column": 124}], "message": "Field 'days' doesn't exist on type 'ContributionCalendarWeek'"}]}
+
+===== TEST 3: days{date contributions{totalContributions}} =====
+  ECHEC: {"errors": [{"path": ["query", "user", "contributionsCollection", "contributionCalendar", "weeks", "days"], "extensions": {"code": "undefinedField", "typeName": "ContributionCalendarWeek", "fieldName": "days"}, "locations": [{"line": 1, "column": 124}], "message": "Field 'days' doesn't exist on type 'ContributionCalendarWeek'"}]}
