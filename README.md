@@ -21,11 +21,6 @@
 
 Étudiant en école d'ingénieur à l'**ENSAI** (Rennes) — à la frontière des maths, de la stat et de l'info, avec un faible pour le code fonctionnel (OCaml) et le SQL.
 
-<!-- ========== TERMINAL ========== -->
-<p align="center">
-  <img src="assets/terminal.svg" alt="Terminal" width="100%" />
-</p>
-
 <!-- ========== FIL ROUGE (separateur animé) ========== -->
 <p align="center">
   <img src="assets/fil-rouge.svg" alt="Fil rouge" width="100%" />
