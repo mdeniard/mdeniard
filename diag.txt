@@ -1,16 +1,16 @@
-DIAG — token présent: True, prefixe: 'ghp_'
 
-===== ContributionDay fields =====
-  {"data": {"__type": null}}
+===== Types du schéma contenant 'contribution' =====
+  CommitContributionOrder, CommitContributionOrderField, CommitContributionsByRepository, Contribution, ContributionCalendar, ContributionCalendarDay, ContributionCalendarMonth, ContributionCalendarWeek, ContributionLevel, ContributionOrder, ContributionsCollection, CreatedCommitContribution, CreatedCommitContributionConnection, CreatedCommitContributionEdge, CreatedIssueContribution, CreatedIssueContributionConnection, CreatedIssueContributionEdge, CreatedIssueOrRestrictedContribution, CreatedPullRequestContribution, CreatedPullRequestContributionConnection, CreatedPullRequestContributionEdge, CreatedPullRequestOrRestrictedContribution, CreatedPullRequestReviewContribution, CreatedPullRequestReviewContributionConnection, CreatedPullRequestReviewContributionEdge, CreatedRepositoryContribution, CreatedRepositoryContributionConnection, CreatedRepositoryContributionEdge, CreatedRepositoryOrRestrictedContribution, IssueContributionsByRepository, JoinedGitHubContribution, PullRequestContributionsByRepository, PullRequestReviewContributionsByRepository, RepositoryContributionType, RestrictedContribution
 
-===== ContributionConnection fields =====
-  {"data": {"__type": null}}
 
-===== TEST 1: days{date contributionCount} (l'ancienne requete) =====
-  ECHEC: {"errors": [{"message": "Expected one of SCHEMA, SCALAR, TYPE, ENUM, INPUT, UNION, INTERFACE, actual: RCURLY (\"}\") at [1, 157]", "locations": [{"line": 1, "column": 157}]}]}
+===== ContributionCalendar fields =====
+  [('colors', None), ('isHalloween', 'Boolean'), ('months', None), ('totalContributions', 'Int'), ('weeks', None)]
 
-===== TEST 2: days{date contributions{totalCount}} =====
-  ECHEC: {"errors": [{"path": ["query", "user", "contributionsCollection", "contributionCalendar", "weeks", "days"], "extensions": {"code": "undefinedField", "typeName": "ContributionCalendarWeek", "fieldName": "days"}, "locations": [{"line": 1, "column": 124}], "message": "Field 'days' doesn't exist on type 'ContributionCalendarWeek'"}]}
+===== ContributionCalendarWeek fields =====
+  [('contributionDays', None), ('firstDay', 'Date')]
 
-===== TEST 3: days{date contributions{totalContributions}} =====
-  ECHEC: {"errors": [{"path": ["query", "user", "contributionsCollection", "contributionCalendar", "weeks", "days"], "extensions": {"code": "undefinedField", "typeName": "ContributionCalendarWeek", "fieldName": "days"}, "locations": [{"line": 1, "column": 124}], "message": "Field 'days' doesn't exist on type 'ContributionCalendarWeek'"}]}
+===== Jour : champ=None type=None (via_weeks=True) =====
+  champs du jour : None
+  compteur : None
+
+  (champ jour ou compteur non trouvé — voir les listes ci-dessus)
