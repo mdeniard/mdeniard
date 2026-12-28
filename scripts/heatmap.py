@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""Génère heatmap.svg — heatmap de contributions animée.
+
+Effet : « onde de chaleur » — une pulsation lumineuse (or) parcourt la grille
+de gauche à droite (avec un léger effet de diagonale), plus vive sur les jours
+où il y a des commits. Direction artistique John Wick.
+
+- Avec GITHUB_TOKEN  : récupère l'année de contributions via GraphQL (complète).
+- Sans token / erreur : grille vide propre (placeholder), remplie par le workflow.
+
+Usage :  python3 scripts/heatmap.py
+Env     :  USERNAME, GITHUB_TOKEN (optionnel), OUT (défaut heatmap.svg)
+"""
+import os, sys, json, datetime, urllib.request
+
+USERNAME = os.environ.get("USERNAME", "mdeniard")
+TOKEN    = os.environ.get("GITHUB_TOKEN", "")
+OUT      = os.environ.get("OUT", "heatmap.svg")
+TODAY    = datetime.date.today()
+T        = 6.0            # période de l'onde, en secondes
+
+# ---------------- palette (John Wick) ----------------
+BG    = "#0A0A0C"
+C0    = "#15151A"   # 0
+C1    = "#4A0D12"   # 1
+C2    = "#7A0E16"   # 2
+C3    = "#B3121F"   # 3
+C4    = "#E63946"   # 4
+C5    = "#D4AF37"   # 5+  (or — chaleur max)
+GLOW  = "#FFD700"   # crête de l'onde
+MUTED = "#8A8F98"
+GOLD  = "#C9A227"
+
+def cell_color(c):
+    if c <= 0: return C0
+    if c == 1: return C1
+    if c == 2: return C2
+    if c == 3: return C3
+    if c == 4: return C4
+    return C5
+
+def glow_peak(c):
+    # l'onde est plus vive sur les jours actifs
+    return min(0.92, 0.10 + 0.16 * c)
+
+# ---------------- données ----------------
+def fetch_graphql():
+    frm = (TODAY - datetime.timedelta(days=364)).isoformat() + "T00:00:00Z"
+    # On requête par login (et non `viewer`) : dans un workflow, le token est
+    # celui de github-actions[bot] ; `user(login:)` renvoie les contributions
+    # publiques de l'utilisateur visé (ici USERNAME).
+    q = ("query($login: String!, $from: DateTime!)"
+         "{user(login:$login){contributionsCollection(from:$from)"
+         "{contributionCalendar{weeks{days{date contributionCount}}}}}}")
+    req = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=json.dumps({"query": q, "variables": {"login": USERNAME, "from": frm}}).encode(),
+        headers={"Authorization": "bearer " + TOKEN, "Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=30) as r:
+        data = json.load(r)
+    weeks = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
+    counts = {}
+    for w in weeks:
+        for d in w["days"]:
+            counts[d["date"]] = int(d["contributionCount"])
+    return counts
+
+def fetch_counts():
+    """Renvoie un dict {date: count} (éventuellement vide), ou None si échec."""
+    if not TOKEN:
+        return {}                       # placeholder propre (local)
+    try:
+        return fetch_graphql()
+    except Exception as ex:
+        print("GraphQL fetch failed:", ex, file=sys.stderr)
+        return None                     # échec signalé
+
+# ---------------- grille (colonnes = semaines, lignes = Lun..Dim) ----------------
+def grid_start():
+    return TODAY - datetime.timedelta(days=TODAY.weekday()) - datetime.timedelta(weeks=52)
+
+def build_grid(counts):
+    start = grid_start()
+    grid, col, d = [], [], start
+    while d <= TODAY:
+        if d.weekday() == 0 and col:
+            grid.append(col); col = []
+        col.append(counts.get(d.isoformat(), 0))
+        d += datetime.timedelta(days=1)
+    if col:
+        col += [0] * (7 - len(col))    # complète la semaine en cours
+        grid.append(col)
+    return grid
+
+# ---------------- rendu ----------------
+MONTHS = ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin",
+          "Juil", "Août", "Sep", "Oct", "Nov", "Déc"]
+PITCH, CELL = 15, 11
+LEFT, TOP = 36, 40
+
+def render(grid):
+    N = len(grid)
+    W = LEFT + N * PITCH - (PITCH - CELL) + 14
+    H = TOP + 7 * PITCH - (PITCH - CELL) + 16
+    s = []
+    s.append(f'<svg viewBox="0 0 {W} {H}" width="100%" xmlns="http://www.w3.org/2000/svg" '
+             f'role="img" aria-label="Heatmap des contributions">')
+    s.append(f'<title>Heatmap des contributions — {USERNAME}</title>')
+    s.append(f'<rect width="{W}" height="{H}" fill="{BG}"/>')
+
+    # titre
+    s.append(f'<text x="{LEFT}" y="18" font-family="Helvetica, Arial, sans-serif" '
+             f'font-size="12" letter-spacing="3" fill="{GOLD}">ACTIVITÉ</text>')
+
+    # légende (moins -> plus)
+    sw = [C0, C1, C2, C3, C5]
+    lx = W - 14 - 5 * 10
+    s.append(f'<text x="{lx - 34}" y="18" font-family="Helvetica, Arial, sans-serif" '
+             f'font-size="9" fill="{MUTED}">moins</text>')
+    for i in range(5):
+        s.append(f'<rect x="{lx + i * 10}" y="10" width="8" height="8" rx="2" fill="{sw[i]}"/>')
+    s.append(f'<text x="{lx + 5 * 10 + 6}" y="18" font-family="Helvetica, Arial, sans-serif" '
+             f'font-size="9" fill="{MUTED}">plus</text>')
+
+    # labels de mois
+    start = grid_start()
+    prev = None
+    for c in range(N):
+        m = (start + datetime.timedelta(weeks=c)).month
+        if c == 0 or m != prev:
+            s.append(f'<text x="{LEFT + c * PITCH}" y="{TOP - 8}" '
+                     f'font-family="Helvetica, Arial, sans-serif" font-size="9" '
+                     f'fill="{MUTED}">{MONTHS[m - 1]}</text>')
+        prev = m
+
+    # labels de jours (Lun / Mer / Ven)
+    for r, lab in ((0, "Lun"), (2, "Mer"), (4, "Ven")):
+        s.append(f'<text x="{LEFT - 8}" y="{TOP + r * PITCH + CELL / 2 + 3:.1f}" text-anchor="end" '
+                 f'font-family="Helvetica, Arial, sans-serif" font-size="8" fill="{MUTED}">{lab}</text>')
+
+    # cellules + onde de chaleur
+    STEP = T / (N + 6 * 0.22)
+    for c in range(N):
+        for r in range(7):
+            cnt = grid[c][r] if r < len(grid[c]) else 0
+            x = LEFT + c * PITCH
+            y = TOP + r * PITCH
+            s.append(f'<rect x="{x}" y="{y}" width="{CELL}" height="{CELL}" rx="2.5" '
+                     f'fill="{cell_color(cnt)}"/>')
+            begin = (c + r * 0.22) * STEP - T     # négatif => onde déjà établie à t=0
+            s.append(f'<rect x="{x}" y="{y}" width="{CELL}" height="{CELL}" rx="2.5" '
+                     f'fill="{GLOW}" opacity="0">'
+                     f'<animate attributeName="opacity" values="0;{glow_peak(cnt):.2f};0" '
+                     f'keyTimes="0;0.5;1" calcMode="spline" '
+                     f'keySplines="0.4 0 0.6 1;0.4 0 0.6 1" dur="{T:g}s" '
+                     f'begin="{begin:.3f}s" repeatCount="indefinite"/></rect>')
+
+    s.append('</svg>')
+    return "\n".join(s)
+
+def main():
+    counts = fetch_counts()
+    if counts is None:
+        # Échec de la récupération : on ne remplace pas un heatmap existant
+        # par un placeholder vide.
+        if os.path.exists(OUT):
+            print("fetch échoué — on conserve le heatmap existant", file=sys.stderr)
+            return
+        counts = {}                     # aucun fichier existant -> placeholder
+    grid = build_grid(counts)
+    svg = render(grid)
+    with open(OUT, "w", encoding="utf-8") as f:
+        f.write(svg)
+    total = sum(sum(col) for col in grid)
+    print(f"heatmap.svg : {len(grid)} colonnes, {total} contributions, {len(svg) / 1024:.0f} Ko")
+
+if __name__ == "__main__":
+    main()
