@@ -4,13 +4,14 @@
 
 
 ===== ContributionCalendar fields =====
-  [('colors', None), ('isHalloween', 'Boolean'), ('months', None), ('totalContributions', 'Int'), ('weeks', None)]
+  [('colors', 'String'), ('isHalloween', 'Boolean'), ('months', 'ContributionCalendarMonth'), ('totalContributions', 'Int'), ('weeks', 'ContributionCalendarWeek')]
 
 ===== ContributionCalendarWeek fields =====
-  [('contributionDays', None), ('firstDay', 'Date')]
+  [('contributionDays', 'ContributionCalendarDay'), ('firstDay', 'Date')]
 
-===== Jour : champ=None type=None (via_weeks=True) =====
-  champs du jour : None
-  compteur : None
+===== Jour : champ='contributionDays' type='ContributionCalendarDay' (via_weeks=True) =====
+  champs du jour : [('color', 'String'), ('contributionCount', 'Int'), ('contributionLevel', 'ContributionLevel'), ('date', 'Date'), ('weekday', 'Int')]
+  compteur : 'contributionCount'
 
-  (champ jour ou compteur non trouvé — voir les listes ci-dessus)
+===== TEST: query($login: String!, $from: DateTime!){user(login:$login){contributionsCollection(from:$from){contributionCalendar{weeks{contributionDays{contributionCount}}}}}}} =====
+  ECHEC: {"errors": [{"message": "Expected one of SCHEMA, SCALAR, TYPE, ENUM, INPUT, UNION, INTERFACE, actual: RCURLY (\"}\") at [1, 164]", "locations": [{"line": 1, "column": 164}]}]}
