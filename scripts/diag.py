@@ -39,9 +39,13 @@ def typename(t):
     return None
 
 def type_fields(name):
-    """Renvoie [(field_name, target_type)] ou None si type inconnu."""
+    """Renvoie [(field_name, target_type)] ou None si type inconnu.
+    ofType à 3 niveaux (NON_NULL -> LIST -> NON_NULL -> Object)."""
     d = gql('query { __type(name: "%s") { fields { name '
-            'type { name kind ofType { name kind ofType { name } } } } } }' % name)
+            'type { name kind '
+            '  ofType { name kind '
+            '    ofType { name kind '
+            '      ofType { name kind ofType { name } } } } } } } }' % name)
     t = (d.get("data") or {}).get("__type")
     if not t:
         return None
@@ -90,6 +94,9 @@ if via_weeks:
     day_field, day_type = find_day_field(week_fs)
 else:
     day_field, day_type = find_day_field(cal_fs)
+# secours : si la résolution de type a échoué, forcer le type connu
+if day_field and not day_type:
+    day_type = "ContributionCalendarDay"
 
 section(f"Jour : champ={day_field!r} type={day_type!r} (via_weeks={via_weeks})")
 day_fs = type_fields(day_type) if day_type else None
