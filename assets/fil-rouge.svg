@@ -1,0 +1,10 @@
+<svg viewBox="0 0 1000 120" width="1000" height="120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fil rouge">
+  <rect width="1000" height="120" fill="#0A0A0C"/>
+  <path d="M0,60 C170,32 335,88 500,60 C665,32 830,88 1000,60" fill="none" stroke="#E63946" stroke-width="10" stroke-linecap="round" opacity="0.16">
+    <animate attributeName="opacity" values="0.08;0.26;0.08" dur="4s" repeatCount="indefinite"/>
+  </path>
+  <path d="M0,60 C170,32 335,88 500,60 C665,32 830,88 1000,60" fill="none" stroke="#E63946" stroke-width="3" stroke-linecap="round"/>
+  <circle r="5.5" fill="#D4AF37" stroke="#0A0A0C" stroke-width="1">
+    <animateMotion dur="5s" repeatCount="indefinite" path="M0,60 C170,32 335,88 500,60 C665,32 830,88 1000,60"/>
+  </circle>
+</svg>

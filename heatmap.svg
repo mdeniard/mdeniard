@@ -1,5 +1,5 @@
 <svg viewBox="0 0 841 157" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Heatmap des contributions">
-<title>Heatmap des contributions — onyxia</title>
+<title>Heatmap des contributions — mdeniard</title>
 <rect width="841" height="157" fill="#0A0A0C"/>
 <text x="36" y="18" font-family="Helvetica, Arial, sans-serif" font-size="12" letter-spacing="3" fill="#C9A227">ACTIVITÉ</text>
 <text x="743" y="18" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#8A8F98">moins</text>
@@ -711,12 +711,12 @@
 <rect x="756" y="115" width="11" height="11" rx="2.5" fill="#FFD700" opacity="0"><animate attributeName="opacity" values="0;0.10;0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" dur="6s" begin="-0.577s" repeatCount="indefinite"/></rect>
 <rect x="756" y="130" width="11" height="11" rx="2.5" fill="#15151A"/>
 <rect x="756" y="130" width="11" height="11" rx="2.5" fill="#FFD700" opacity="0"><animate attributeName="opacity" values="0;0.10;0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" dur="6s" begin="-0.552s" repeatCount="indefinite"/></rect>
-<rect x="771" y="40" width="11" height="11" rx="2.5" fill="#15151A"/>
-<rect x="771" y="40" width="11" height="11" rx="2.5" fill="#FFD700" opacity="0"><animate attributeName="opacity" values="0;0.10;0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" dur="6s" begin="-0.588s" repeatCount="indefinite"/></rect>
-<rect x="771" y="55" width="11" height="11" rx="2.5" fill="#15151A"/>
-<rect x="771" y="55" width="11" height="11" rx="2.5" fill="#FFD700" opacity="0"><animate attributeName="opacity" values="0;0.10;0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" dur="6s" begin="-0.563s" repeatCount="indefinite"/></rect>
-<rect x="771" y="70" width="11" height="11" rx="2.5" fill="#15151A"/>
-<rect x="771" y="70" width="11" height="11" rx="2.5" fill="#FFD700" opacity="0"><animate attributeName="opacity" values="0;0.10;0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" dur="6s" begin="-0.539s" repeatCount="indefinite"/></rect>
+<rect x="771" y="40" width="11" height="11" rx="2.5" fill="#4A0D12"/>
+<rect x="771" y="40" width="11" height="11" rx="2.5" fill="#FFD700" opacity="0"><animate attributeName="opacity" values="0;0.26;0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" dur="6s" begin="-0.588s" repeatCount="indefinite"/></rect>
+<rect x="771" y="55" width="11" height="11" rx="2.5" fill="#4A0D12"/>
+<rect x="771" y="55" width="11" height="11" rx="2.5" fill="#FFD700" opacity="0"><animate attributeName="opacity" values="0;0.26;0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" dur="6s" begin="-0.563s" repeatCount="indefinite"/></rect>
+<rect x="771" y="70" width="11" height="11" rx="2.5" fill="#4A0D12"/>
+<rect x="771" y="70" width="11" height="11" rx="2.5" fill="#FFD700" opacity="0"><animate attributeName="opacity" values="0;0.26;0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" dur="6s" begin="-0.539s" repeatCount="indefinite"/></rect>
 <rect x="771" y="85" width="11" height="11" rx="2.5" fill="#15151A"/>
 <rect x="771" y="85" width="11" height="11" rx="2.5" fill="#FFD700" opacity="0"><animate attributeName="opacity" values="0;0.10;0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" dur="6s" begin="-0.515s" repeatCount="indefinite"/></rect>
 <rect x="771" y="100" width="11" height="11" rx="2.5" fill="#15151A"/>

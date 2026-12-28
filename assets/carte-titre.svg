@@ -1,0 +1,9 @@
+<svg viewBox="0 0 1000 210" width="1000" height="210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Malo Deniard">
+  <rect width="1000" height="210" fill="#0A0A0C"/>
+  <line x1="60" y1="26" x2="940" y2="26" stroke="#C9A227" stroke-width="1"/>
+  <line x1="60" y1="30" x2="940" y2="30" stroke="#C9A227" stroke-width="0.5" opacity="0.5"/>
+  <text x="500" y="120" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="60" font-weight="bold" fill="#EDEDEF" letter-spacing="10">MALO DENIARD</text>
+  <line x1="410" y1="142" x2="590" y2="142" stroke="#E63946" stroke-width="3"/>
+  <text x="500" y="174" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="19" fill="#C9A227" letter-spacing="4">ÉTUDIANt EN ÉCOLE D'INGÉNIEUR · ENSAI</text>
+  <line x1="60" y1="192" x2="940" y2="192" stroke="#C9A227" stroke-width="0.5" opacity="0.5"/>
+</svg>

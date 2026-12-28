@@ -9,11 +9,11 @@ où il y a des commits. Direction artistique John Wick.
 - Sans token / erreur : grille vide propre (placeholder), remplie par le workflow.
 
 Usage :  python3 scripts/heatmap.py
-Env     :  USERNAME, GITHUB_TOKEN (optionnel), OUT (défaut heatmap.svg)
+Env     :  PROFILE_USER, GITHUB_TOKEN (optionnel), OUT (défaut heatmap.svg)
 """
 import os, sys, json, datetime, urllib.request
 
-USERNAME = os.environ.get("USERNAME", "mdeniard")
+PROFILE_USER = os.environ.get("PROFILE_USER", "mdeniard")
 TOKEN    = os.environ.get("GITHUB_TOKEN", "")
 OUT      = os.environ.get("OUT", "heatmap.svg")
 TODAY    = datetime.date.today()
@@ -48,13 +48,13 @@ def fetch_graphql():
     frm = (TODAY - datetime.timedelta(days=364)).isoformat() + "T00:00:00Z"
     # On requête par login (et non `viewer`) : dans un workflow, le token est
     # celui de github-actions[bot] ; `user(login:)` renvoie les contributions
-    # publiques de l'utilisateur visé (ici USERNAME).
+    # publiques de l'utilisateur visé (ici PROFILE_USER).
     q = ("query($login: String!, $from: DateTime!)"
          "{user(login:$login){contributionsCollection(from:$from)"
          "{contributionCalendar{weeks{days{date contributionCount}}}}}}")
     req = urllib.request.Request(
         "https://api.github.com/graphql",
-        data=json.dumps({"query": q, "variables": {"login": USERNAME, "from": frm}}).encode(),
+        data=json.dumps({"query": q, "variables": {"login": PROFILE_USER, "from": frm}}).encode(),
         headers={"Authorization": "bearer " + TOKEN, "Content-Type": "application/json"},
     )
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -66,15 +66,41 @@ def fetch_graphql():
             counts[d["date"]] = int(d["contributionCount"])
     return counts
 
+def fetch_public():
+    """≈90 jours d'activité PUBLIQUE (commits) sans token — best effort local."""
+    from collections import defaultdict
+    counts = defaultdict(int)
+    for page in range(1, 6):
+        u = f"https://api.github.com/users/{PROFILE_USER}/events/public?per_page=100&page={page}"
+        req = urllib.request.Request(u, headers={"User-Agent": "heatmap", "Accept": "application/vnd.github+json"})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                ev = json.load(r)
+        except Exception:
+            break
+        if not ev:
+            break
+        for e in ev:
+            if e.get("type") == "PushEvent":
+                day = e["created_at"][:10]
+                n = len(e.get("payload", {}).get("commits", []))
+                counts[day] += max(n, 1)   # un push compte au moins 1 commit
+        if len(ev) < 100:
+            break
+    return dict(counts)
+
 def fetch_counts():
     """Renvoie un dict {date: count} (éventuellement vide), ou None si échec."""
     if not TOKEN:
-        return {}                       # placeholder propre (local)
+        try:
+            return fetch_public()          # best effort local (≈90 j publics)
+        except Exception:
+            return {}
     try:
         return fetch_graphql()
     except Exception as ex:
         print("GraphQL fetch failed:", ex, file=sys.stderr)
-        return None                     # échec signalé
+        return None                        # échec signalé (on garde l'existant)
 
 # ---------------- grille (colonnes = semaines, lignes = Lun..Dim) ----------------
 def grid_start():
@@ -106,7 +132,7 @@ def render(grid):
     s = []
     s.append(f'<svg viewBox="0 0 {W} {H}" width="100%" xmlns="http://www.w3.org/2000/svg" '
              f'role="img" aria-label="Heatmap des contributions">')
-    s.append(f'<title>Heatmap des contributions — {USERNAME}</title>')
+    s.append(f'<title>Heatmap des contributions — {PROFILE_USER}</title>')
     s.append(f'<rect width="{W}" height="{H}" fill="{BG}"/>')
 
     # titre

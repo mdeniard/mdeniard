@@ -1,0 +1,5 @@
+<svg viewBox="0 0 1000 70" width="1000" height="70" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pied de page">
+  <rect width="1000" height="70" fill="#0A0A0C"/>
+  <line x1="120" y1="22" x2="880" y2="22" stroke="#C9A227" stroke-width="0.5" opacity="0.4"/>
+  <text x="500" y="50" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#8A8F98" letter-spacing="6">THE CONTINENTAL</text>
+</svg>
