@@ -25,24 +25,13 @@
 <!-- ========== PROJETS (cartes — template à remplacer par les vrais projets) ========== -->
 ## Projets
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="assets/cards/carte-1.svg" alt="Projet Alpha" width="100%" />
-    </td>
-    <td width="50%" valign="top">
-      <img src="assets/cards/carte-2.svg" alt="Projet Beta" width="100%" />
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="assets/cards/carte-3.svg" alt="Projet Gamma" width="100%" />
-    </td>
-    <td width="50%" valign="top">
-      <img src="assets/cards/carte-4.svg" alt="Projet Delta" width="100%" />
-    </td>
-  </tr>
-</table>
+<img src="assets/cards/carte-1.svg" alt="Projet Alpha" width="100%" />
+<br/>
+<img src="assets/cards/carte-2.svg" alt="Projet Beta" width="100%" />
+<br/>
+<img src="assets/cards/carte-3.svg" alt="Projet Gamma" width="100%" />
+<br/>
+<img src="assets/cards/carte-4.svg" alt="Projet Delta" width="100%" />
 
 <!-- ========== FIL ROUGE (separateur animé) ========== -->
 <p align="center">

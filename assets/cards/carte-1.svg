@@ -1,17 +1,17 @@
-<svg viewBox="0 0 460 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PROJET ALPHA">
+<svg viewBox="0 0 960 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PROJET ALPHA">
 <title>PROJET ALPHA — carte projet</title>
-<rect width="460" height="170" fill="#0D0D0F"/>
-<rect x="0.5" y="0.5" width="459" height="169" fill="none" stroke="#C9A227" stroke-width="1" opacity="0.9"/>
-<rect x="4.5" y="4.5" width="451" height="161" fill="none" stroke="#C9A227" stroke-width="0.5" opacity="0.35"/>
-<g transform="translate(20,20)" stroke="#C9A227" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="960" height="200" fill="#0D0D0F"/>
+<rect x="0.5" y="0.5" width="959" height="199" fill="none" stroke="#C9A227" stroke-width="1" opacity="0.9"/>
+<rect x="4.5" y="4.5" width="951" height="191" fill="none" stroke="#C9A227" stroke-width="0.5" opacity="0.35"/>
+<g transform="translate(28,28) scale(1.5)" stroke="#C9A227" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round">
   <path d="M11 8 L4 16 L11 24M21 8 L28 16 L21 24M18 6 L14 26"/>
 </g>
-<rect x="16" y="16" width="40" height="40" fill="none" stroke="#C9A227" stroke-width="0.5" opacity="0.4"/>
-<text x="70" y="42" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" letter-spacing="3" fill="#EDEDEF">PROJET ALPHA</text>
-<rect x="388" y="26" width="54" height="18" rx="3" stroke="#C9A227" stroke-width="1" fill="none"/><text x="415" y="38.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" letter-spacing="1.5" fill="#C9A227">EN DEV</text>
-<line x1="20" y1="66" x2="66" y2="66" stroke="#E63946" stroke-width="3"/>
-<text x="20" y="90" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#8A8F98">Application web de gestion de projets, construite en équipe</text>
-<text x="20" y="108" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#8A8F98">pour le module IT d'ENSAI.</text>
-<line x1="20" y1="132" x2="440" y2="132" stroke="#26262B" stroke-width="1"/>
-<text x="20" y="154" font-family="Helvetica, Arial, sans-serif" font-size="10" letter-spacing="2" fill="#C9A227">PYTHON · SQL · OCAML</text>
+<rect x="24" y="24" width="56" height="56" fill="none" stroke="#C9A227" stroke-width="0.5" opacity="0.4"/>
+<text x="96" y="58" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" letter-spacing="3" fill="#EDEDEF">PROJET ALPHA</text>
+<line x1="96" y1="70" x2="142" y2="70" stroke="#E63946" stroke-width="3"/>
+<rect x="878" y="36" width="54" height="18" rx="3" stroke="#C9A227" stroke-width="1" fill="none"/><text x="905" y="48.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" letter-spacing="1.5" fill="#C9A227">EN DEV</text>
+<text x="96" y="102" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8A8F98">Application web de gestion de projets, construite en équipe pour le module IT d'ENSAI. Back-end</text>
+<text x="96" y="122" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8A8F98">Python, base de données relationnelle, interface de suivi des sprints.</text>
+<line x1="28" y1="152" x2="932" y2="152" stroke="#26262B" stroke-width="1"/>
+<text x="96" y="178" font-family="Helvetica, Arial, sans-serif" font-size="11" letter-spacing="2" fill="#C9A227">PYTHON · SQL · OCAML</text>
 </svg>

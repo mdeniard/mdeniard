@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Génère les cartes projets (assets/cards/carte-N.svg) — DA « Continental ».
 
-Style « carte de recherche » : fond sombre, double fine bordure or,
-icône dessinée main (traits or), titre, ligne rouge d'accent,
-description (2 lignes), tags technos, badge de statut.
+Style « carte de recherche » PLEINE LARGEUR : fond sombre, double fine
+bordure or, icône dessinée main (traits or), titre + badge de statut,
+ligne rouge d'accent, description, tags technos.
 
 Usage :  python3 scripts/cards.py
 Modifier la liste SPECS ci-dessous pour changer les cartes.
@@ -21,7 +21,7 @@ MUTED   = "#8A8F98"
 GOLD    = "#C9A227"
 DIVIDER = "#26262B"
 
-W, H = 460, 170
+W, H = 960, 200
 
 # icônes : tracés dans une boîte 32x32 (traits or)
 ICONS = {
@@ -59,7 +59,7 @@ SPECS = [
         "title": "PROJET ALPHA",
         "status": "EN DEV",
         "icon": "code",
-        "desc": "Application web de gestion de projets, construite en équipe pour le module IT d'ENSAI.",
+        "desc": "Application web de gestion de projets, construite en équipe pour le module IT d'ENSAI. Back-end Python, base de données relationnelle, interface de suivi des sprints.",
         "tags": "PYTHON · SQL · OCAML",
     },
     {
@@ -67,7 +67,7 @@ SPECS = [
         "title": "PROJET BETA",
         "status": "FINI",
         "icon": "chart",
-        "desc": "Analyse statistique de données financières avec modèles prédictifs et visualisations.",
+        "desc": "Analyse statistique de données financières avec modèles prédictifs et visualisations. Rapport complet, code reproductible et notebook documenté.",
         "tags": "R · PANDAS · SQL",
     },
     {
@@ -75,7 +75,7 @@ SPECS = [
         "title": "PROJET GAMMA",
         "status": "EN DEV",
         "icon": "database",
-        "desc": "Outil de visualisation de données sur carte interactive, avec calques et filtres temporels.",
+        "desc": "Outil de visualisation de données sur carte interactive, avec calques et filtres temporels. Import GeoJSON, zoom fluide et export des vues.",
         "tags": "PYTHON · D3 · SQL",
     },
     {
@@ -83,7 +83,7 @@ SPECS = [
         "title": "PROJET DELTA",
         "status": "PRIVÉ",
         "icon": "nodes",
-        "desc": "Mini-jeu en OCaml : moteur de rendu maison, contrôles clavier et IA adverse simple.",
+        "desc": "Mini-jeu en OCaml : moteur de rendu maison, contrôles clavier et IA adverse simple. Projet perso pour creuser la programmation fonctionnelle.",
         "tags": "OCAML · SDL",
     },
 ]
@@ -117,31 +117,32 @@ def render(spec):
       f'stroke="{BORDER}" stroke-width="1" opacity="0.9"/>')
     s(f'<rect x="4.5" y="4.5" width="{W - 9}" height="{H - 9}" fill="none" '
       f'stroke="{BORDER}" stroke-width="0.5" opacity="0.35"/>')
-    # icône (boîte 32x32, décalée 20,20)
-    s(f'<g transform="translate(20,20)" stroke="{GOLD}" stroke-width="1.6" '
-      f'fill="none" stroke-linecap="round" stroke-linejoin="round">')
+    # icône (boîte 32x32 mise à l'échelle 1.5 -> 48px, décalée 28,28)
+    s(f'<g transform="translate(28,28) scale(1.5)" stroke="{GOLD}" '
+      f'stroke-width="1.3" fill="none" stroke-linecap="round" '
+      f'stroke-linejoin="round">')
     s(f'  <path d="{ICONS[spec["icon"]]}"/>')
     s('</g>')
     # cadre fin autour de l'icône
-    s(f'<rect x="16" y="16" width="40" height="40" fill="none" '
+    s(f'<rect x="24" y="24" width="56" height="56" fill="none" '
       f'stroke="{BORDER}" stroke-width="0.5" opacity="0.4"/>')
     # titre
-    s(f'<text x="70" y="42" font-family="Helvetica, Arial, sans-serif" '
-      f'font-size="19" font-weight="bold" letter-spacing="3" fill="{TEXT}">'
+    s(f'<text x="96" y="58" font-family="Helvetica, Arial, sans-serif" '
+      f'font-size="20" font-weight="bold" letter-spacing="3" fill="{TEXT}">'
       f'{esc(spec["title"])}</text>')
+    # ligne rouge d'accent sous le titre
+    s(f'<line x1="96" y1="70" x2="142" y2="70" stroke="{RED}" stroke-width="3"/>')
     # badge de statut (à droite)
-    s(badge(spec["status"], W - 18, 26))
-    # ligne rouge d'accent
-    s(f'<line x1="20" y1="66" x2="66" y2="66" stroke="{RED}" stroke-width="3"/>')
-    # description (2 lignes)
-    wrapped = textwrap.wrap(spec["desc"], width=62)[:2]
+    s(badge(spec["status"], W - 28, 36))
+    # description (2 lignes max)
+    wrapped = textwrap.wrap(spec["desc"], width=100)[:2]
     for i, ln in enumerate(wrapped):
-        s(f'<text x="20" y="{90 + i * 18}" font-family="Helvetica, Arial, sans-serif" '
-          f'font-size="12.5" fill="{MUTED}">{esc(ln)}</text>')
+        s(f'<text x="96" y="{102 + i * 20}" font-family="Helvetica, Arial, sans-serif" '
+          f'font-size="13" fill="{MUTED}">{esc(ln)}</text>')
     # séparateur + tags
-    s(f'<line x1="20" y1="132" x2="{W - 20}" y2="132" stroke="{DIVIDER}" stroke-width="1"/>')
-    s(f'<text x="20" y="154" font-family="Helvetica, Arial, sans-serif" '
-      f'font-size="10" letter-spacing="2" fill="{GOLD}">{esc(spec["tags"])}</text>')
+    s(f'<line x1="28" y1="152" x2="{W - 28}" y2="152" stroke="{DIVIDER}" stroke-width="1"/>')
+    s(f'<text x="96" y="178" font-family="Helvetica, Arial, sans-serif" '
+      f'font-size="11" letter-spacing="2" fill="{GOLD}">{esc(spec["tags"])}</text>')
     s('</svg>')
     return "\n".join(lines)
 
