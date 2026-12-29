@@ -20,7 +20,7 @@
 
 ## Qui suis-je ?
 
-Étudiant en école d'ingénieur à l'**ENSAI** (Rennes) — à la frontière des maths, de la stat et de l'info, avec un faible pour le code fonctionnel (OCaml) et le SQL.
+Étudiant en école d'ingénieur à l'**ENSAI** (Rennes).
 
 <!-- ========== FIL ROUGE (separateur animé) ========== -->
 <p align="center">
