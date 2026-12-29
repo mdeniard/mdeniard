@@ -10,8 +10,8 @@
 <text x="96" y="58" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" letter-spacing="3" fill="#EDEDEF">PROJET GAMMA</text>
 <line x1="96" y1="70" x2="142" y2="70" stroke="#E63946" stroke-width="3"/>
 <rect x="878" y="36" width="54" height="18" rx="3" stroke="#C9A227" stroke-width="1" fill="none"/><text x="905" y="48.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" letter-spacing="1.5" fill="#C9A227">EN DEV</text>
-<text x="96" y="102" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8A8F98">Outil de visualisation de données sur carte interactive, avec calques et filtres temporels. Import</text>
-<text x="96" y="122" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8A8F98">GeoJSON, zoom fluide et export des vues.</text>
+<text x="96" y="102" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8A8F98">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla</text>
+<text x="96" y="122" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8A8F98">pariatur.</text>
 <line x1="28" y1="152" x2="932" y2="152" stroke="#26262B" stroke-width="1"/>
 <text x="96" y="178" font-family="Helvetica, Arial, sans-serif" font-size="11" letter-spacing="2" fill="#C9A227">PYTHON · D3 · SQL</text>
 </svg>

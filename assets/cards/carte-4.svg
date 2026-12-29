@@ -10,8 +10,8 @@
 <text x="96" y="58" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" letter-spacing="3" fill="#EDEDEF">PROJET DELTA</text>
 <line x1="96" y1="70" x2="142" y2="70" stroke="#E63946" stroke-width="3"/>
 <rect x="884" y="36" width="48" height="18" rx="3" stroke="#4A4F58" stroke-width="1" fill="none"/><text x="908" y="48.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" letter-spacing="1.5" fill="#8A8F98">PRIVÉ</text>
-<text x="96" y="102" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8A8F98">Mini-jeu en OCaml : moteur de rendu maison, contrôles clavier et IA adverse simple. Projet perso</text>
-<text x="96" y="122" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8A8F98">pour creuser la programmation fonctionnelle.</text>
+<text x="96" y="102" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8A8F98">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id</text>
+<text x="96" y="122" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8A8F98">est laborum.</text>
 <line x1="28" y1="152" x2="932" y2="152" stroke="#26262B" stroke-width="1"/>
 <text x="96" y="178" font-family="Helvetica, Arial, sans-serif" font-size="11" letter-spacing="2" fill="#C9A227">OCAML · SDL</text>
 </svg>

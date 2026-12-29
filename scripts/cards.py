@@ -59,7 +59,7 @@ SPECS = [
         "title": "PROJET ALPHA",
         "status": "EN DEV",
         "icon": "code",
-        "desc": "Application web de gestion de projets, construite en équipe pour le module IT d'ENSAI. Back-end Python, base de données relationnelle, interface de suivi des sprints.",
+        "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
         "tags": "PYTHON · SQL · OCAML",
     },
     {
@@ -67,7 +67,7 @@ SPECS = [
         "title": "PROJET BETA",
         "status": "FINI",
         "icon": "chart",
-        "desc": "Analyse statistique de données financières avec modèles prédictifs et visualisations. Rapport complet, code reproductible et notebook documenté.",
+        "desc": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
         "tags": "R · PANDAS · SQL",
     },
     {
@@ -75,7 +75,7 @@ SPECS = [
         "title": "PROJET GAMMA",
         "status": "EN DEV",
         "icon": "database",
-        "desc": "Outil de visualisation de données sur carte interactive, avec calques et filtres temporels. Import GeoJSON, zoom fluide et export des vues.",
+        "desc": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
         "tags": "PYTHON · D3 · SQL",
     },
     {
@@ -83,7 +83,7 @@ SPECS = [
         "title": "PROJET DELTA",
         "status": "PRIVÉ",
         "icon": "nodes",
-        "desc": "Mini-jeu en OCaml : moteur de rendu maison, contrôles clavier et IA adverse simple. Projet perso pour creuser la programmation fonctionnelle.",
+        "desc": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
         "tags": "OCAML · SDL",
     },
 ]

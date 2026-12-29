@@ -25,6 +25,9 @@
 <!-- ========== PROJETS (cartes — template à remplacer par les vrais projets) ========== -->
 ## Projets
 
+<sub><em>« En construction »</em></sub>
+
+<br/>
 <img src="assets/cards/carte-1.svg" alt="Projet Alpha" width="100%" />
 <br/>
 <img src="assets/cards/carte-2.svg" alt="Projet Beta" width="100%" />
@@ -33,10 +36,7 @@
 <br/>
 <img src="assets/cards/carte-4.svg" alt="Projet Delta" width="100%" />
 
-<!-- ========== FIL ROUGE (separateur animé) ========== -->
-<p align="center">
-  <img src="assets/fil-rouge.svg" alt="Fil rouge" width="100%" />
-</p>
+## Activité
 
 <!-- ========== HEATMAP DE COMMITS (animée — « onde de chaleur ») ==========
      heatmap.svg est générée par .github/workflows/heatmap.yml :
