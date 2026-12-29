@@ -8,8 +8,9 @@
   Les visuels sont des FICHIERS SVG externes (assets/) référencés via <img> :
   c'est la méthode que GitHub rend correctement (comme le « snake » des
   contributions). Le SVG inline est, lui, écorché par le sanitizer de GitHub.
-  La heatmap de commits (heatmap.svg) est générée et mise à jour chaque nuit
-  par .github/workflows/heatmap.yml à partir des vraies contributions.
+  Le « snake » (snake.svg) est généré et mis à jour chaque nuit par
+  .github/workflows/snake.yml à partir des vraies contributions
+  (publiques + privées via le secret HEATMAP_TOKEN).
 -->
 
 <!-- ========== CARTE-TITRE ========== -->
@@ -26,11 +27,12 @@
   <img src="assets/fil-rouge.svg" alt="Fil rouge" width="100%" />
 </p>
 
-<!-- ========== HEATMAP DE COMMITS (animée — « onde de chaleur ») ==========
-     heatmap.svg est générée par .github/workflows/heatmap.yml : elle
-     récupère tes vraies contributions et se met à jour toutes les nuits. -->
+<!-- ========== SNAKE (animation sur la grille des contributions) ==========
+     snake.svg est générée par .github/workflows/snake.yml (action
+     Platane/snk) : contributions publiques + privées, mise à jour
+     chaque nuit par le robot. -->
 <p align="center">
-  <img src="heatmap.svg" alt="Heatmap des contributions animée" width="100%" />
+  <img src="snake.svg" alt="Snake — contributions" width="100%" />
 </p>
 
 <!-- ========== FOOTER ========== -->
