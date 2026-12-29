@@ -1,0 +1,69 @@
+name: Heatmap
+
+# Régénère heatmap.svg (heatmap de contributions animée « onde de chaleur »)
+# à partir des vraies contributions de @mdeniard (publiques + privées si le
+# secret HEATMAP_TOKEN = PAT de l'utilisateur est défini), puis le commit.
+#
+# Déclencheurs :
+#   - toutes les nuits (schedule)
+#   - au push, mais uniquement si le workflow ou le script changent
+#     (pour éviter une boucle : le commit de heatmap.svg seul ne re-déclenche pas)
+#   - manuellement (workflow_dispatch)
+
+on:
+  schedule:
+    - cron: "17 3 * * *"          # ~03:17 UTC chaque nuit
+  push:
+    branches: [main, master]
+    paths:
+      - ".github/workflows/heatmap.yml"
+      - "scripts/heatmap.py"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate animated heatmap
+        id: gen
+        run: python3 scripts/heatmap.py
+        env:
+          # HEATMAP_TOKEN = PAT de @mdeniard (secret du repo) : voit aussi les
+          # contributions privées. Sans lui, on retombe sur GITHUB_TOKEN
+          # (contributions des repos accessibles au bot seulement).
+          HEATMAP_TOKEN: ${{ secrets.HEATMAP_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USER: "mdeniard"
+          OUT: "heatmap.svg"
+
+      - name: Commit heatmap
+        # always() : même si la génération a échoué, on commit le SVG
+        # (il porte alors le message d'erreur en légende => diagnostic lisible).
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add heatmap.svg
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(heatmap): update animated heatmap"
+            git push
+          else
+            echo "heatmap.svg inchangé — rien à commit"
+          fi
+
+      - name: Signaler l'échec de génération
+        if: steps.gen.outcome == 'failure'
+        run: exit 1
