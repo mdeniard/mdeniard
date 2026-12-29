@@ -755,8 +755,8 @@
 <rect x="801" y="130" width="11" height="11" rx="2.5" fill="#FFD700" opacity="0"><animate attributeName="opacity" values="0;0.92;0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" dur="6s" begin="-0.221s" repeatCount="indefinite"/></rect>
 <rect x="816" y="40" width="11" height="11" rx="2.5" fill="#D4AF37"/>
 <rect x="816" y="40" width="11" height="11" rx="2.5" fill="#FFD700" opacity="0"><animate attributeName="opacity" values="0;0.92;0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" dur="6s" begin="-0.256s" repeatCount="indefinite"/></rect>
-<rect x="816" y="55" width="11" height="11" rx="2.5" fill="#15151A"/>
-<rect x="816" y="55" width="11" height="11" rx="2.5" fill="#FFD700" opacity="0"><animate attributeName="opacity" values="0;0.10;0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" dur="6s" begin="-0.232s" repeatCount="indefinite"/></rect>
+<rect x="816" y="55" width="11" height="11" rx="2.5" fill="#B3121F"/>
+<rect x="816" y="55" width="11" height="11" rx="2.5" fill="#FFD700" opacity="0"><animate attributeName="opacity" values="0;0.58;0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" dur="6s" begin="-0.232s" repeatCount="indefinite"/></rect>
 <rect x="816" y="70" width="11" height="11" rx="2.5" fill="#15151A"/>
 <rect x="816" y="70" width="11" height="11" rx="2.5" fill="#FFD700" opacity="0"><animate attributeName="opacity" values="0;0.10;0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" dur="6s" begin="-0.208s" repeatCount="indefinite"/></rect>
 <rect x="816" y="85" width="11" height="11" rx="2.5" fill="#15151A"/>
@@ -767,5 +767,5 @@
 <rect x="816" y="115" width="11" height="11" rx="2.5" fill="#FFD700" opacity="0"><animate attributeName="opacity" values="0;0.10;0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" dur="6s" begin="-0.135s" repeatCount="indefinite"/></rect>
 <rect x="816" y="130" width="11" height="11" rx="2.5" fill="#15151A"/>
 <rect x="816" y="130" width="11" height="11" rx="2.5" fill="#FFD700" opacity="0"><animate attributeName="opacity" values="0;0.10;0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" dur="6s" begin="-0.110s" repeatCount="indefinite"/></rect>
-<text x="827" y="167" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#8A8F98">534 contributions · PAT @mdeniard (public + privé) · 28/12/2026</text>
+<text x="827" y="167" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#8A8F98">540 contributions · PAT @mdeniard (public + privé) · 29/12/2026</text>
 </svg>
