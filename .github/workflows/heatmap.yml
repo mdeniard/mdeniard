@@ -2,12 +2,17 @@ name: Heatmap
 
 # Régénère heatmap.svg (heatmap de contributions animée « onde de chaleur »)
 # à partir des vraies contributions de @mdeniard (publiques + privées si le
-# secret HEATMAP_TOKEN = PAT de l'utilisateur est défini), puis le commit.
+# secret HEATMAP_TOKEN = PAT de l'utilisateur est défini).
+#
+# Le SVG est poussé sur une BRANCHE DÉDIÉE « heatmap » (pas sur main),
+# comme le snake du template original : l'historique de main reste propre.
+# Le README référence l'image par URL absolue vers cette branche :
+#   https://raw.githubusercontent.com/mdeniard/mdeniard/heatmap/heatmap.svg
 #
 # Déclencheurs :
 #   - toutes les nuits (schedule)
 #   - au push, mais uniquement si le workflow ou le script changent
-#     (pour éviter une boucle : le commit de heatmap.svg seul ne re-déclenche pas)
+#     (pour éviter une boucle : le push de heatmap.svg seul ne re-déclenche pas)
 #   - manuellement (workflow_dispatch)
 
 on:
@@ -49,19 +54,41 @@ jobs:
           PROFILE_USER: "mdeniard"
           OUT: "heatmap.svg"
 
-      - name: Commit heatmap
-        # always() : même si la génération a échoué, on commit le SVG
+      - name: Push heatmap.svg on branch 'heatmap'
+        # always() : même si la génération a échoué, on pousse le SVG
         # (il porte alors le message d'erreur en légende => diagnostic lisible).
         if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add heatmap.svg
-          if ! git diff --staged --quiet; then
-            git commit -m "chore(heatmap): update animated heatmap"
-            git push
+
+          # Le checkout de la branche écraserait le fichier local modifié :
+          # on sauvegarde d'abord le SVG généré.
+          cp heatmap.svg "$RUNNER_TEMP/heatmap.svg"
+
+          if git ls-remote --exit-code --heads origin heatmap >/dev/null 2>&1; then
+            # Branche existante : on met à jour le fichier et on pousse.
+            git fetch origin heatmap
+            git checkout -B heatmap FETCH_HEAD
+            cp "$RUNNER_TEMP/heatmap.svg" heatmap.svg
+            git add heatmap.svg
+            if ! git diff --staged --quiet; then
+              git commit -m "chore(heatmap): update animated heatmap"
+              git push origin heatmap
+            else
+              echo "heatmap.svg inchangé — rien à commit"
+            fi
           else
-            echo "heatmap.svg inchangé — rien à commit"
+            # Première exécution : on crée la branche (orpeline, avec
+            # uniquement heatmap.svg).
+            git checkout --orphan heatmap
+            git reset -q
+            git add heatmap.svg
+            git commit -m "chore(heatmap): init heatmap branch"
+            git push origin heatmap
+            echo "Branche 'heatmap' créée"
           fi
 
       - name: Signaler l'échec de génération
